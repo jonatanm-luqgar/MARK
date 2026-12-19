@@ -1,0 +1,25 @@
+OPTIMAL LIFE — APLICACIÓN INDEPENDIENTE
+
+Contenido
+- index.html: aplicación completa, autónoma y de archivo único.
+- firestore-rules-optimal-life.txt: bloque de reglas que se debe añadir a las reglas actuales de Firestore si se desea sincronización en la nube.
+
+Uso local
+1. Abre index.html en un navegador moderno.
+2. La aplicación muestra inmediatamente los seis cajones OL1–OL6, el catálogo inicial de teorías y los diez axiomas.
+3. Sin Firebase configurado, los cambios se guardan en localStorage de ese navegador/dispositivo.
+
+Sincronización Firebase (opcional)
+1. Despliega index.html en un hosting HTTPS (por ejemplo, GitHub Pages).
+2. En Firebase, habilita Authentication > Sign-in method > Anonymous.
+3. Crea/activa Firestore Database.
+4. Añade el bloque de firestore-rules-optimal-life.txt dentro de match /databases/{database}/documents, sin reemplazar las reglas de otras aplicaciones.
+5. En la aplicación, abre “Configurar / Exportar datos”, pega la configuración de la aplicación web Firebase en formato JSON y pulsa “Guardar y conectar”.
+6. Usa el mismo proyecto Firebase y la misma clave fija de sincronización (optimal-life-shared) en cada dispositivo.
+
+Ruta de datos usada
+artifacts/optimal-life/users/optimal-life-shared/theories
+artifacts/optimal-life/users/optimal-life-shared/axioms
+
+La configuración web Firebase no debe incluir claves privadas ni cuentas de servicio.
+La regla de ejemplo permite acceso a cualquier usuario autenticado, incluida la autenticación anónima. No debe considerarse un espacio privado.

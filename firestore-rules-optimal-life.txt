@@ -1,0 +1,12 @@
+// Añade este bloque DENTRO de:
+// match /databases/{database}/documents {
+// No sustituyas todas tus reglas actuales.
+
+match /artifacts/optimal-life/users/optimal-life-shared/{document=**} {
+  allow read, write: if request.auth != null;
+}
+
+// IMPORTANTE:
+// Esta regla permite el acceso a cualquier usuario autenticado, incluida
+// la autenticación anónima. Es el modelo de acceso compartido aprobado para
+// esta primera versión; no ofrece privacidad por usuario.
